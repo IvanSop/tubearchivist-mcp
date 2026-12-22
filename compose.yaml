@@ -1,0 +1,13 @@
+services:
+  tubearchivist-mcp:
+    build: .
+    image: tubearchivist-mcp:latest
+    ports:
+      - "${MCP_PORT:-8080}:8080"
+    environment:
+      TUBEARCHIVIST_URL: ${TUBEARCHIVIST_URL:?set TUBEARCHIVIST_URL}
+      TUBEARCHIVIST_TOKEN: ${TUBEARCHIVIST_TOKEN:?set TUBEARCHIVIST_TOKEN}
+      MCP_AUTH_TOKEN: ${MCP_AUTH_TOKEN:?set MCP_AUTH_TOKEN}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped

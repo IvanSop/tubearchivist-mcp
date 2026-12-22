@@ -1,0 +1,9 @@
+.git
+.gitignore
+.idea
+.gradle
+.gradle-user-home
+build
+docs
+.env
+*.md
