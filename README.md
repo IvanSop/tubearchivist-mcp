@@ -134,7 +134,7 @@ Build and test:
 ```bash
 ./gradlew test
 ./gradlew build
-java -jar build/libs/tubearchivist-mcp-0.0.1-SNAPSHOT.jar
+java -jar build/libs/tubearchivist-mcp-0.0.0-dev.jar
 ```
 
 ## Run over STDIO
@@ -146,7 +146,7 @@ so stdout carries only MCP JSON-RPC messages. `MCP_AUTH_TOKEN` is not required.
 ```bash
 export TUBEARCHIVIST_URL=https://tubearchivist.example.com
 export TUBEARCHIVIST_TOKEN=...
-java -jar build/libs/tubearchivist-mcp-0.0.1-SNAPSHOT.jar --spring.profiles.active=stdio
+java -jar build/libs/tubearchivist-mcp-0.0.0-dev.jar --spring.profiles.active=stdio
 ```
 
 MCP client config (use the absolute jar path):
@@ -158,7 +158,7 @@ MCP client config (use the absolute jar path):
       "command": "java",
       "args": [
         "-jar",
-        "/absolute/path/to/tubearchivist-mcp/build/libs/tubearchivist-mcp-0.0.1-SNAPSHOT.jar",
+        "/absolute/path/to/tubearchivist-mcp/build/libs/tubearchivist-mcp-0.0.0-dev.jar",
         "--spring.profiles.active=stdio"
       ],
       "env": {
@@ -241,6 +241,31 @@ MCP client config:
     }
   }
 }
+```
+
+## Versioning and published images
+
+The Gradle project version defaults to `0.0.0-dev`; override it with
+`-Pversion=...` (for example `./gradlew bootJar -Pversion=1.2.3`). The Docker
+image accepts the same value as build arg `APP_VERSION`, which sets both the
+jar version and the `org.opencontainers.image.version` label.
+
+[The Docker workflow](.github/workflows/docker.yml) builds and pushes
+multi-platform (`linux/amd64`, `linux/arm64`) images to GitHub Container
+Registry when:
+
+- **`main` is pushed**: version `main-<sha7>`; tags
+  `ghcr.io/ivansop/tubearchivist-mcp:main`,
+  `:main-<sha7>` and `:sha-<sha7>`.
+- **A tag `vX.Y.Z` is pushed**: version `X.Y.Z`; tags
+  `:X.Y.Z`, `:X.Y` and `:latest`. Pre-release tags such as `v1.2.3-rc1` get
+  only the exact pre-release tag and do not move `latest`.
+
+Release example:
+
+```bash
+git tag v1.2.3
+git push origin v1.2.3
 ```
 
 ## Project layout
