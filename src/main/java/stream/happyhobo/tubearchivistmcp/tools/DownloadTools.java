@@ -48,10 +48,13 @@ public class DownloadTools {
 			name = "ta_add_downloads",
 			title = "Add videos to the TubeArchivist download queue",
 			description = "Add one or more YouTube videos to the TubeArchivist download queue. Accepted values are "
-					+ "YouTube video IDs or video URLs. Downloads start immediately by default (autostart=true); "
-					+ "set autostart=false to only queue them as pending. Set flat=true to queue playlist entries "
-					+ "individually without creating a playlist, and force=true to re-download videos that are "
-					+ "already downloaded. Returns the async extraction task (task_id).",
+					+ "YouTube video IDs or video URLs. Queueing is asynchronous: a successful response only confirms "
+					+ "that the extraction/queue task was started (task_id). It does NOT mean the video was downloaded, "
+					+ "or is even visible in the queue yet. Even with autostart=true, downloads can take a long time. "
+					+ "Do not poll or wait for download completion after this call; report the task ID and that the "
+					+ "item was queued. Set autostart=false to only queue them as pending, flat=true to queue playlist "
+					+ "entries individually without creating a playlist, and force=true to re-download videos that "
+					+ "are already downloaded.",
 			annotations = @McpTool.McpAnnotations(
 					title = "Add videos to the TubeArchivist download queue",
 					readOnlyHint = false,
@@ -94,7 +97,8 @@ public class DownloadTools {
 			name = "ta_list_downloads",
 			title = "List the TubeArchivist download queue",
 			description = "List items in the TubeArchivist download queue, optionally filtered by channel, status, "
-					+ "video type, error state or search query. Use page to paginate.",
+					+ "video type, error state or search query. Use page to paginate. A video just added with "
+					+ "ta_add_downloads may not appear here until its extraction task finishes.",
 			annotations = @McpTool.McpAnnotations(
 					title = "List the TubeArchivist download queue",
 					readOnlyHint = true,
@@ -140,7 +144,8 @@ public class DownloadTools {
 			name = "ta_get_download",
 			title = "Get a TubeArchivist download queue item",
 			description = "Get one download queue item by its YouTube video ID, including its queue status and "
-					+ "any download error.",
+					+ "any download error. A video just added with ta_add_downloads may return 404 until its "
+					+ "extraction task finishes; do not poll for download completion.",
 			annotations = @McpTool.McpAnnotations(
 					title = "Get a TubeArchivist download queue item",
 					readOnlyHint = true,

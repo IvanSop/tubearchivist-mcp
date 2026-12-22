@@ -123,6 +123,12 @@ Implemented mutating tools:
 
 The planned Tier B write surface is complete.
 
+`ta_add_downloads` is asynchronous. A successful call only confirms that the
+extraction/queue task started (`taskId`), not that the video was downloaded or
+is already visible in the queue. Downloads can take a long time even with
+`autostart=true`; clients should report the task ID instead of polling for
+download completion.
+
 Deliberately left out of Tier B for now:
 
 - `PATCH /api/download/` and `DELETE /api/download/` (bulk queue edit/delete).
